@@ -411,6 +411,19 @@ for item in SB_ITEMS:
         break
     if pest is not None:
         break
+if pest is None:
+    # ScienceBase otomatik erişimi reddedebiliyor (HTTP 403). Bu durumda ilk analizde
+    # ScienceBase'ten alınan 2019 ilçe toplamları (depodaki veri/usgs_pestisit_2019_ilce.csv) kullanılır.
+    YEREL = ["veri/usgs_pestisit_2019_ilce.csv", "/content/heartloc/veri/usgs_pestisit_2019_ilce.csv",
+             "/content/heartloc_dogrula/veri/usgs_pestisit_2019_ilce.csv", "/content/veri/usgs_pestisit_2019_ilce.csv"]
+    yol = next((y for y in YEREL if os.path.exists(y)), None)
+    raw = open(yol, "rb").read() if yol else fetch(
+        "https://raw.githubusercontent.com/kahramanalias/heartloc/main/veri/usgs_pestisit_2019_ilce.csv",
+        dest="usgs_pestisit_2019_ilce.csv", min_bytes=1000)
+    if raw is not None:
+        pest = pd.read_csv(io.BytesIO(raw), dtype={"fips": str})
+        pest["fips"] = pest["fips"].str.zfill(5)
+        log(f"    ScienceBase erişilemedi; arşivlenmiş 2019 ilçe toplamları kullanılıyor ({len(pest):,} ilçe, {yol or 'GitHub'})")
 if pest is not None:
     KAYNAK_DURUM["USGS pestisit"] = f"OK ({len(pest)} ilçe)"
 else:
