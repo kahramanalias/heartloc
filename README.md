@@ -2,7 +2,7 @@
 
 Code and derived data for:
 
-**Spatial cross-validation and location-only baselines for area-level health models: a case study of US county heart disease mortality**
+**Assessing the transferability of US county heart disease mortality models with spatial cross-validation and location-only baselines**
 Abdulgani Kahraman, Department of Computer Engineering, Balıkesir University (Scientific Reports, revision 2026).
 
 Archived at Zenodo; the concept DOI [10.5281/zenodo.24511944](https://doi.org/10.5281/zenodo.24511944) groups all versions, and each release has its own version DOI.

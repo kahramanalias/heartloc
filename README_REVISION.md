@@ -29,6 +29,7 @@ Python 3, scikit-learn, pandas, numpy, scipy, matplotlib. Long runs are checkpoi
 | `b12_purenoise.py` | pure-noise smoothing scenario | Table S12b |
 | `b13_importance.py` | permutation importance on held-out blocks, sets A and B | Table S6, Fig. S6 |
 | `b14_foldwise.py` | fold-wise versus pooled R² | Fig. S5 |
+| `b15_review3.py` | second revision: Table 4 with common fixed baseline settings, residual correlation within and across held-out blocks, squared-error decomposition under blocking, prediction-difference example; archived outputs only, no refit | Table 4, S2b, S9c |
 | `d1_figs.py` | Figures 2–4 and Supplementary Figures S1, S2 and S4 (600 dpi; file names follow the Supplementary Information numbering) | figures |
 
 ## Data added in revision (`veri/`)
