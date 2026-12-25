@@ -30,7 +30,12 @@ Python 3, scikit-learn, pandas, numpy, scipy, matplotlib. Long runs are checkpoi
 | `b13_importance.py` | permutation importance on held-out blocks, sets A and B | Table S6, Fig. S6 |
 | `b14_foldwise.py` | fold-wise versus pooled R² | Fig. S5 |
 | `b15_review3.py` | second revision: Table 4 with common fixed baseline settings, residual correlation within and across held-out blocks, squared-error decomposition under blocking, prediction-difference example; archived outputs only, no refit | Table 4, S2b, S9c |
+| `b16_tps_ext.py` | second revision, post hoc: thin-plate spline with an extended penalty grid (0.00001–1 × training size), nested tuning and fixed penalties, 10 seeds × 3 regimes (about 45 min on two cores) | Table S15 |
 | `d1_figs.py` | Figures 2–4 and Supplementary Figures S1, S2 and S4 (600 dpi; file names follow the Supplementary Information numbering) | figures |
+
+**Repetitions used in the paper.** 10 for `a1`, `a2`, `b3`, `b9`, `b10`, `b11`, `b16`; 5 for `b5`, `b6`, `b8`; 3 for `b7`, `b12`. `b6_env.py` reads `N_REP` and defaults to 10, so
+set `N_REP=5` to reproduce Table S10. **Order.** Run the `a*` and `b1`–`b14` scripts first, then `c1_summary.py`, `c2_moran.py`, `c3_more.py`,
+`e1_tables.py` (which rewrites `T1.csv` with the reduced random forest and therefore must follow `c1_summary.py`), `b15_review3.py`, `b16_tps_ext.py` and `d1_figs.py`.
 
 ## Data added in revision (`veri/`)
 * `wonder_ilce.csv` – CDC WONDER, Underlying Cause of Death 2018–2024 Single Race; years 2018–2022;
@@ -49,4 +54,13 @@ All tables and figures of the revised manuscript and Supplementary Information, 
 
 `sonuclar/revision/` holds all checkpoint files, out-of-fold predictions of the first repetition, table contents and figures.
 
-Software used for the revision analyses: Python 3.13, scikit-learn 1.9.1, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1.
+Software used for the revision analyses: Python 3.13, scikit-learn 1.9.1, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1 (`requirements.txt`).
+
+**Table 4.** The current Table 4 is `sonuclar/revision/tab/T4_fixed.csv` (`b15_review3.py`, common fixed settings). The entry `T4_legacy` in `tables.json` is the table of the first revision and is not used.
+
+**Library versions.** `GroupKFold` in scikit-learn 1.9.1 orders groups of equal size with a stable sort; version 1.6.1 does not. States with the same number of
+counties can therefore fall into different inner folds, which changes the setting selected for the tuned baselines under state hold-out (`b3_tuned.py`, `b16_tps_ext.py`).
+With 1.6.1 the mean tuned R² under state hold-out is 0.261 (kNN), 0.315 (GP) and 0.289 (thin-plate spline) instead of 0.261, 0.312 and 0.275. Random and spatial results and all fixed-setting results are not affected.
+
+**Independent re-run.** The author re-ran the analyses in Google Colab on 24–25 December 2026. The results agreed to the reported precision, apart from differences of 0.001 in
+seven entries of Supplementary Table S12a (random forests in the smoothing simulation). Unsmoothed-outcome random forests differ by up to 0.0003 in R² in single repetitions.
