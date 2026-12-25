@@ -65,7 +65,8 @@ def outc(tag,gb,lab,tuned=False):
         incs=[np.mean(A-bl[k]) for k in bl]
         rows.append([lab if r=='Random' else '',RL[r],m(A),m(bl['RF']),f"{np.mean(bl[best]):.3f} ({best})",ci(A-bl['RF']),f"{min(incs):+.3f} to {max(incs):+.3f}"])
     return rows
-T['T4']=outc('a1_metrik',None,'Published, smoothed (2022–2024; n = 3,099)',tuned=True)+outc('a2_w_std','b9_gbridge_w_std','WONDER, age-standardised (2018–2022; n = 3,077)')+outc('a2_w_ham',None,'WONDER, crude (2018–2022; n = 3,077)')
+# Table 4 of the first revision (tuned for the published outcome, fixed for WONDER). The current Table 4 uses common fixed settings: b15_review3.py -> T4_fixed.csv
+T['T4_legacy']=outc('a1_metrik',None,'Published, smoothed (2022–2024; n = 3,099)',tuned=True)+outc('a2_w_std','b9_gbridge_w_std','WONDER, age-standardised (2018–2022; n = 3,077)')+outc('a2_w_ham',None,'WONDER, crude (2018–2022; n = 3,077)')
 # S2 paired reductions
 rows=[]
 for tgt in ['Spatial','State']:
