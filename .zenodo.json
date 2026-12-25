@@ -1,0 +1,19 @@
+{
+  "title": "heartloc: code and data for spatial cross-validation and location-only baselines of US county heart disease mortality models",
+  "upload_type": "software",
+  "description": "Code, derived data and results for \"Assessing the transferability of US county heart disease mortality models with spatial cross-validation and location-only baselines\".",
+  "creators": [
+    {
+      "name": "Kahraman, Abdulgani",
+      "affiliation": "Department of Computer Engineering, Balıkesir University, Balıkesir, Türkiye",
+      "orcid": "0000-0002-3830-0821"
+    }
+  ],
+  "keywords": [
+    "spatial cross-validation",
+    "location-only baseline",
+    "heart disease mortality",
+    "reproducibility"
+  ],
+  "license": "cc-by-4.0"
+}
