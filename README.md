@@ -19,11 +19,11 @@ Archived at Zenodo; the concept DOI [10.5281/zenodo.24511944](https://doi.org/10
 ## Running
 
 1. Data table: open `kalp_ve_loc.py` in Google Colab and run it as one cell; outputs are written to `/content/sonuclar`.
-   ScienceBase may refuse automated requests (HTTP 403). The script then uses `veri/usgs_pestisit_2019_ilce.csv` (or downloads it from this repository), so the rebuilt table matches `veri/analiz_tablosu_setB.csv`. A full rebuild in Colab on 28 November 2026, during which ScienceBase refused access, reproduced every other column of the archived table exactly.
+   ScienceBase may refuse automated requests (HTTP 403). The script then uses `veri/usgs_pestisit_2019_ilce.csv` (or downloads it from this repository), so the rebuilt table matches `veri/analiz_tablosu_setB.csv`. A full rebuild in Colab on 28 November 2026, during which ScienceBase refused access, reproduced every other column of the archived table exactly; a full rebuild on 6 September 2026, when ScienceBase was reachable, matches all 47 columns.
    The script also runs the analysis pipeline of the original submission (outputs in `/content/sonuclar`); those numbers use a different predictor set and model settings and are not reported in the revised paper.
 2. Revision analyses: from the repository root, run e.g. `python kod/revision/a1_arms.py`. Scripts are checkpointed and continue where they stopped.
 
-Python 3.13, scikit-learn 1.9.1, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1, Matplotlib.
+Python 3.13, scikit-learn 1.9.1, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1, Matplotlib 3.11.2 (`pip install -r requirements.txt`). Use these versions: see the note on library versions in `README_REVISION.md`.
 
 CDC WONDER extracts are subject to the CDC WONDER data use restrictions; county rates are distributed only for counties with unsuppressed counts.
 
